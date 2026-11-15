@@ -16,3 +16,6 @@ media/
 
 # IDE
 .idea/
+
+# animacje manim
+.manim/
