@@ -33,6 +33,14 @@
 // cache jest poprawnie odświeżany - edycja i usunięcie nie powodują zwracania nieaktualnych danych.
 // Adapter
 // Fascade
+// Linia 169: Dodano NewsServiceProxy (wzorzec Proxy).
+// Linia 175: Konstruktor przyjmuje serwis i użytkownika.
+// Linia 181: SetUser pozwala zmienić użytkownika.
+// Linia 190: AddMessage sprawdza uprawnienia do dodawania.
+// Linia 199: ReadMessage sprawdza uprawnienia i korzysta z cache.
+// Linia 220: EditMessage sprawdza uprawnienia i usuwa wpis z cache po edycji.
+// Linia 235: DeleteMessage sprawdza uprawnienia i usuwa wpis z cache po usunięciu.
+// Linia 253: Zmieniono Main: demonstracja ról, blokowania operacji i odświeżania cache.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -157,34 +165,155 @@ public class NewsService : INewsService
     }
 }
 
+// Proxy kontroluje uprawnienia i przechowuje wyniki odczytu.
+public class NewsServiceProxy : INewsService
+{
+    private readonly INewsService service;
+    private readonly Dictionary<int, Response> cache = new Dictionary<int, Response>();
+    private User user;
+
+    public NewsServiceProxy(INewsService service, User user)
+    {
+        this.service = service ?? throw new ArgumentNullException(nameof(service));
+        SetUser(user);
+    }
+
+    // SetUser pozwala zmienić użytkownika.
+    public void SetUser(User user)
+    {
+        if (user == null)
+        {
+            throw new ArgumentNullException(nameof(user));
+        }
+        this.user = user;
+    }
+    // Kontrola uprawnień do dodawania.
+    public Response AddMessage(string title, string content)
+    {
+        if (user.Role != UserRole.User && user.Role != UserRole.Moderator && user.Role != UserRole.Admin)
+        {
+            return new Response(ResponseStatus.Error, "Brak uprawnień do dodawania.");
+        }
+        return service.AddMessage(title, content);
+    }
+
+    public Response ReadMessage(int id)
+    {
+        if (user.Role != UserRole.Guest && user.Role != UserRole.User &&
+            user.Role != UserRole.Moderator && user.Role != UserRole.Admin)
+        {
+            return new Response(ResponseStatus.Error, "Brak uprawnień do odczytu.");
+        }
+        // Dodanie cache do odczytu.
+        if (cache.ContainsKey(id))
+        {
+            Console.WriteLine("Odczyt z cache.");
+            return cache[id];
+        }
+
+        Response response = service.ReadMessage(id);
+        if (response.Status == ResponseStatus.Success)
+        {
+            cache[id] = response;
+        }
+        return response;
+    }
+
+    // Kontrola uprawnień do edycji.
+    public Response EditMessage(int id, string newContent)
+    {
+        if (user.Role != UserRole.Moderator && user.Role != UserRole.Admin)
+        {
+            return new Response(ResponseStatus.Error, "Brak uprawnień do edycji.");
+        }
+
+        Response response = service.EditMessage(id, newContent);
+        if (response.Status == ResponseStatus.Success)
+        {
+            cache.Remove(id);
+        }
+        return response;
+    }
+
+    public Response DeleteMessage(int id)
+    {
+        if (user.Role != UserRole.Admin)
+        {
+            return new Response(ResponseStatus.Error, "Brak uprawnień do usuwania.");
+        }
+
+        Response response = service.DeleteMessage(id);
+        if (response.Status == ResponseStatus.Success)
+        {
+            cache.Remove(id);
+        }
+        return response;
+    }
+}
+
 public class Program
 {
     public static void Main()
     {
-        // Tworzymy instancję rzeczywistego serwisu
-        INewsService newsService = new NewsService();
+        // Korzystamy z proxy zamiast bezpośrednio z NewsService.
+        NewsServiceProxy proxy = new NewsServiceProxy(new NewsService(), new User("Ala", UserRole.User));
+        INewsService newsService = proxy;
 
-        // Dodawanie wiadomości
-        Console.WriteLine(newsService.AddMessage("Breaking News", "New breakthrough in AI technology."));
-        Console.WriteLine(newsService.AddMessage("Market Update", "Stocks soar after positive earnings reports."));
+        Console.WriteLine("User - dodawanie i odczyt:");
+        // User może dodawać wiadomości.
+        Console.WriteLine(newsService.AddMessage("Wiadomość", "Pierwsza treść."));
+        // Pierwszy odczyt trafia do serwisu i zapisuje wynik w cache.
+        Response firstRead = newsService.ReadMessage(1);
+        Console.WriteLine(firstRead);
+        // Ponowny odczyt tego samego id korzysta z cache.
+        Response secondRead = newsService.ReadMessage(1);
+        Console.WriteLine(secondRead);
+        // Oba odczyty zwracają ten sam obiekt, więc cache zadziałał.
+        Console.WriteLine("Ten sam wynik z cache: " + ReferenceEquals(firstRead, secondRead));
+        System.Diagnostics.Debug.Assert(ReferenceEquals(firstRead, secondRead));
 
-        // Odczyt wiadomości
+        Console.WriteLine("\nUser - zabroniona edycja i usuwanie:");
+        // User nie może edytować. Odrzucona operacja nie zmienia treści.
+        Console.WriteLine(newsService.EditMessage(1, "Niedozwolona zmiana."));
+        // User nie może usuwać. Wiadomość zostaje w serwisie.
+        Console.WriteLine(newsService.DeleteMessage(1));
+        // Odczyt nadal zwraca pierwotną treść.
         Console.WriteLine(newsService.ReadMessage(1));
+
+        proxy.SetUser(new User("Gość", UserRole.Guest));
+        Console.WriteLine("\nGuest - tylko odczyt:");
+        // Guest nie może dodawać, edytować ani usuwać.
+        Console.WriteLine(newsService.AddMessage("Zabronione", "Treść."));
+        Console.WriteLine(newsService.EditMessage(1, "Niedozwolona zmiana."));
+        Console.WriteLine(newsService.DeleteMessage(1));
+        // Guest może czytać. Ten odczyt jest już w cache.
+        Console.WriteLine(newsService.ReadMessage(1));
+        // Odczyt nieistniejącej wiadomości kończy się błędem i nie trafia do cache.
         Console.WriteLine(newsService.ReadMessage(2));
 
-        // Próbujemy odczytać wiadomość, która nie istnieje
+        proxy.SetUser(new User("Jan", UserRole.Moderator));
+        Console.WriteLine("\nModerator - dodawanie, edycja i odświeżenie cache:");
+        // Moderator może dodawać.
+        Console.WriteLine(newsService.AddMessage("Druga wiadomość", "Druga treść."));
+        // Edycja jest dozwolona i usuwa nieaktualny wpis z cache.
+        Console.WriteLine(newsService.EditMessage(1, "Nowa treść."));
+        // Kolejny odczyt bierze nową treść z serwisu, a nie starą z cache.
+        Console.WriteLine(newsService.ReadMessage(1));
+        // Moderator nie może usuwać, więc wiadomość nadal istnieje.
+        Console.WriteLine(newsService.DeleteMessage(1));
+
+        proxy.SetUser(new User("Admin", UserRole.Admin));
+        Console.WriteLine("\nAdmin - pełne uprawnienia:");
+        // Admin może dodawać i edytować.
+        Console.WriteLine(newsService.AddMessage("Trzecia wiadomość", "Treść administratora."));
+        Console.WriteLine(newsService.EditMessage(1, "Treść po edycji administratora."));
+        // Odczyt po edycji zwraca świeżą treść.
+        Console.WriteLine(newsService.ReadMessage(1));
+        // Admin może usunąć wiadomość. Usunięcie czyści cache.
+        Console.WriteLine(newsService.DeleteMessage(1));
+        // Odczyt po usunięciu nie zwraca starej treści z cache.
+        Console.WriteLine(newsService.ReadMessage(1));
+        // Odczyt id, którego nigdy nie było, zwraca błąd.
         Console.WriteLine(newsService.ReadMessage(99));
-
-        // Edycja wiadomości
-        Console.WriteLine(newsService.EditMessage(1, "Updated content: AI technology is advancing rapidly."));
-
-        // Odczyt wiadomości po edycji
-        Console.WriteLine(newsService.ReadMessage(1));
-
-        // Usunięcie wiadomości
-        Console.WriteLine(newsService.DeleteMessage(2));
-
-        // Próba odczytania usuniętej wiadomości
-        Console.WriteLine(newsService.ReadMessage(2));
     }
 }

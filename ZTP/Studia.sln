@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ztp00", "Ztp00\Ztp00.csproj", "{2B089B5F-29C9-46DE-A76D-9F75FEC0BE77}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ztp00", "ztp00\ztp00.csproj", "{2B089B5F-29C9-46DE-A76D-9F75FEC0BE77}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ztp01", "Ztp01\Ztp01.csproj", "{BFD11E17-9EC1-4561-A9D3-E72BA06E5C8E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ztp01", "ztp01\ztp01.csproj", "{BFD11E17-9EC1-4561-A9D3-E72BA06E5C8E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -19,3 +19,6 @@ media/
 
 # animacje manim
 .manim/
+
+# instrukcje dla agentów
+/AGENTS.md
