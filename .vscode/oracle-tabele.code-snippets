@@ -1,0 +1,86 @@
+{
+    "DZIAL": {
+        "scope": "oracle-sql,sql",
+        "prefix": "dzial",
+        "body": "dzial",
+        "description": "Nazwy i dane kontaktowe działów"
+    },
+    "PRACOWNIK_PERSONALIA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "pracownik_personalia",
+        "body": "pracownik_personalia",
+        "description": "Dane osobowe i kontaktowe pracowników"
+    },
+    "PRACOWNIK": {
+        "scope": "oracle-sql,sql",
+        "prefix": "pracownik",
+        "body": "pracownik",
+        "description": "Stanowisko, wynagrodzenie, dział, przełożonego i datę zatrudnienia"
+    },
+    "PRZEDZIAL_ZAROBKOW": {
+        "scope": "oracle-sql,sql",
+        "prefix": "przedzial_zarobkow",
+        "body": "przedzial_zarobkow",
+        "description": "Numery stopni wynagrodzenia oraz dolne i górne granice przedziałów"
+    },
+    "PRODUKT": {
+        "scope": "oracle-sql,sql",
+        "prefix": "produkt",
+        "body": "produkt",
+        "description": "Produkty używane jako składniki towarów oraz ich stan ilościowy"
+    },
+    "DOSTAWCA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "dostawca",
+        "body": "dostawca",
+        "description": "Dane dostawców produktów"
+    },
+    "DOSTAWA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "dostawa",
+        "body": "dostawa",
+        "description": "Dostarczony produkt, dostawcę, pracownika przyjmującego dostawę, datę, ilość i cenę"
+    },
+    "TOWAR": {
+        "scope": "oracle-sql,sql",
+        "prefix": "towar",
+        "body": "towar",
+        "description": "Towary, ich modele, rok produkcji, ilość i cenę"
+    },
+    "TOWAR_SKLAD": {
+        "scope": "oracle-sql,sql",
+        "prefix": "towar_sklad",
+        "body": "towar_sklad",
+        "description": "Produkty wchodzące w skład towaru i ich ilości"
+    },
+    "PRODUKCJA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "produkcja",
+        "body": "produkcja",
+        "description": "Dane produkcji towaru, terminy, budżet i limit pracowników"
+    },
+    "PRACOWNIK_PRODUKCJA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "pracownik_produkcja",
+        "body": "pracownik_produkcja",
+        "description": "Przydział pracownika do produkcji, okres pracy, stawkę i liczbę godzin"
+    },
+    "KLIENT": {
+        "scope": "oracle-sql,sql",
+        "prefix": "klient",
+        "body": "klient",
+        "description": "Dane osobowe i kontaktowe klientów"
+    },
+    "ZAMOWIENIE": {
+        "scope": "oracle-sql,sql",
+        "prefix": "zamowienie",
+        "body": "zamowienie",
+        "description": "Klienta, pracownika obsługującego zamówienie, datę i pole płatności"
+    },
+    "ZAMOWIENIE_SZCZEGOLY": {
+        "scope": "oracle-sql,sql",
+        "prefix": "zamowienie_szczegoly",
+        "body": "zamowienie_szczegoly",
+        "description": "Pozycje zamówienia, ilość towaru i upust"
+    }
+}

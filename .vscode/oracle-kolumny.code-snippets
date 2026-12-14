@@ -1,0 +1,236 @@
+{
+    "BUDZET": {
+        "scope": "oracle-sql,sql",
+        "prefix": "budzet",
+        "body": "budzet",
+        "description": "Kolumna w tabeli: produkcja"
+    },
+    "CENA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "cena",
+        "body": "cena",
+        "description": "Kolumna w tabelach: dostawa, towar"
+    },
+    "DATA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "data",
+        "body": "data",
+        "description": "Kolumna w tabelach: dostawa, zamowienie"
+    },
+    "DATA_ZATRUDNIENIA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "data_zatrudnienia",
+        "body": "data_zatrudnienia",
+        "description": "Kolumna w tabeli: pracownik"
+    },
+    "DOLNA_GRANICA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "dolna_granica",
+        "body": "dolna_granica",
+        "description": "Kolumna w tabeli: przedzial_zarobkow"
+    },
+    "GORNA_GRANICA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "gorna_granica",
+        "body": "gorna_granica",
+        "description": "Kolumna w tabeli: przedzial_zarobkow"
+    },
+    "ID_DOSTAWCY": {
+        "scope": "oracle-sql,sql",
+        "prefix": "id_dostawcy",
+        "body": "id_dostawcy",
+        "description": "Kolumna w tabelach: dostawca, dostawa"
+    },
+    "ID_DZIALU": {
+        "scope": "oracle-sql,sql",
+        "prefix": "id_dzialu",
+        "body": "id_dzialu",
+        "description": "Kolumna w tabelach: dzial, pracownik"
+    },
+    "ID_KLIENTA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "id_klienta",
+        "body": "id_klienta",
+        "description": "Kolumna w tabelach: klient, zamowienie"
+    },
+    "ID_PRACOWNIKA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "id_pracownika",
+        "body": "id_pracownika",
+        "description": "Kolumna w tabelach: pracownik_personalia, pracownik, dostawa, pracownik_produkcja, zamowienie"
+    },
+    "ID_PRZEDZIALU": {
+        "scope": "oracle-sql,sql",
+        "prefix": "id_przedzialu",
+        "body": "id_przedzialu",
+        "description": "Kolumna w tabeli: przedzial_zarobkow"
+    },
+    "ID_PRZELOZONEGO": {
+        "scope": "oracle-sql,sql",
+        "prefix": "id_przelozonego",
+        "body": "id_przelozonego",
+        "description": "Kolumna w tabeli: pracownik"
+    },
+    "ID_ZAMOWIENIA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "id_zamowienia",
+        "body": "id_zamowienia",
+        "description": "Kolumna w tabelach: zamowienie, zamowienie_szczegoly"
+    },
+    "ILOSC": {
+        "scope": "oracle-sql,sql",
+        "prefix": "ilosc",
+        "body": "ilosc",
+        "description": "Kolumna w tabelach: produkt, dostawa, towar, towar_sklad, zamowienie_szczegoly"
+    },
+    "IMIE": {
+        "scope": "oracle-sql,sql",
+        "prefix": "imie",
+        "body": "imie",
+        "description": "Kolumna w tabelach: pracownik_personalia, klient"
+    },
+    "KOD": {
+        "scope": "oracle-sql,sql",
+        "prefix": "kod",
+        "body": "kod",
+        "description": "Kolumna w tabelach: dzial, pracownik_personalia, dostawca, klient"
+    },
+    "KONIEC": {
+        "scope": "oracle-sql,sql",
+        "prefix": "koniec",
+        "body": "koniec",
+        "description": "Kolumna w tabelach: produkcja, pracownik_produkcja"
+    },
+    "LICZBA_GODZIN": {
+        "scope": "oracle-sql,sql",
+        "prefix": "liczba_godzin",
+        "body": "liczba_godzin",
+        "description": "Kolumna w tabeli: pracownik_produkcja"
+    },
+    "MAKS_LICZBA_PRAC": {
+        "scope": "oracle-sql,sql",
+        "prefix": "maks_liczba_prac",
+        "body": "maks_liczba_prac",
+        "description": "Kolumna w tabeli: produkcja"
+    },
+    "MIEJSCOWOSC": {
+        "scope": "oracle-sql,sql",
+        "prefix": "miejscowosc",
+        "body": "miejscowosc",
+        "description": "Kolumna w tabelach: dzial, pracownik_personalia, dostawca, klient"
+    },
+    "MODEL": {
+        "scope": "oracle-sql,sql",
+        "prefix": "model",
+        "body": "model",
+        "description": "Kolumna w tabeli: towar"
+    },
+    "NAZWA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "nazwa",
+        "body": "nazwa",
+        "description": "Kolumna w tabelach: dzial, produkt, dostawca, towar"
+    },
+    "NAZWISKO": {
+        "scope": "oracle-sql,sql",
+        "prefix": "nazwisko",
+        "body": "nazwisko",
+        "description": "Kolumna w tabelach: pracownik_personalia, klient"
+    },
+    "NIP": {
+        "scope": "oracle-sql,sql",
+        "prefix": "nip",
+        "body": "nip",
+        "description": "Kolumna w tabelach: pracownik_personalia, dostawca, klient"
+    },
+    "NR_PRODUKTU": {
+        "scope": "oracle-sql,sql",
+        "prefix": "nr_produktu",
+        "body": "nr_produktu",
+        "description": "Kolumna w tabelach: produkt, dostawa, towar_sklad"
+    },
+    "NR_TOWARU": {
+        "scope": "oracle-sql,sql",
+        "prefix": "nr_towaru",
+        "body": "nr_towaru",
+        "description": "Kolumna w tabelach: towar, towar_sklad, produkcja, pracownik_produkcja, zamowienie_szczegoly"
+    },
+    "NUMER": {
+        "scope": "oracle-sql,sql",
+        "prefix": "numer",
+        "body": "numer",
+        "description": "Kolumna w tabelach: dzial, pracownik_personalia, dostawca, klient"
+    },
+    "OPIS": {
+        "scope": "oracle-sql,sql",
+        "prefix": "opis",
+        "body": "opis",
+        "description": "Kolumna w tabeli: produkcja"
+    },
+    "PENSJA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "pensja",
+        "body": "pensja",
+        "description": "Kolumna w tabeli: pracownik"
+    },
+    "PLATNOSC": {
+        "scope": "oracle-sql,sql",
+        "prefix": "platnosc",
+        "body": "platnosc",
+        "description": "Kolumna w tabeli: zamowienie"
+    },
+    "POCZATEK": {
+        "scope": "oracle-sql,sql",
+        "prefix": "poczatek",
+        "body": "poczatek",
+        "description": "Kolumna w tabelach: produkcja, pracownik_produkcja"
+    },
+    "PREMIA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "premia",
+        "body": "premia",
+        "description": "Kolumna w tabeli: pracownik"
+    },
+    "ROK_PRODUKCJI": {
+        "scope": "oracle-sql,sql",
+        "prefix": "rok_produkcji",
+        "body": "rok_produkcji",
+        "description": "Kolumna w tabeli: towar"
+    },
+    "STANOWISKO": {
+        "scope": "oracle-sql,sql",
+        "prefix": "stanowisko",
+        "body": "stanowisko",
+        "description": "Kolumna w tabeli: pracownik"
+    },
+    "STAWKA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "stawka",
+        "body": "stawka",
+        "description": "Kolumna w tabeli: pracownik_produkcja"
+    },
+    "TELEFON": {
+        "scope": "oracle-sql,sql",
+        "prefix": "telefon",
+        "body": "telefon",
+        "description": "Kolumna w tabelach: dzial, pracownik_personalia, dostawca, klient"
+    },
+    "TYP": {
+        "scope": "oracle-sql,sql",
+        "prefix": "typ",
+        "body": "typ",
+        "description": "Kolumna w tabeli: produkt"
+    },
+    "ULICA": {
+        "scope": "oracle-sql,sql",
+        "prefix": "ulica",
+        "body": "ulica",
+        "description": "Kolumna w tabelach: dzial, pracownik_personalia, dostawca, klient"
+    },
+    "UPUST": {
+        "scope": "oracle-sql,sql",
+        "prefix": "upust",
+        "body": "upust",
+        "description": "Kolumna w tabeli: zamowienie_szczegoly"
+    }
+}
