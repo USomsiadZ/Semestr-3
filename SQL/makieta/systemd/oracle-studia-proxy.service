@@ -1,0 +1,8 @@
+[Unit]
+Description=oracle-studia: proxy z gniazda do kontenera
+Requires=oracle-studia.socket oracle-studia-db.service
+After=oracle-studia.socket oracle-studia-db.service
+BindsTo=oracle-studia-db.service
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd 127.0.0.1:15210

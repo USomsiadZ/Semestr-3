@@ -1,0 +1,7 @@
+[Unit]
+Description=oracle-studia: wyłączenie bazy po godzinie bez zapytań
+
+[Service]
+Type=oneshot
+Environment=ORACLE_BEZCZYNNOSC=3600
+ExecStart=%h/projekty/oracle-studia/bezczynnosc.sh

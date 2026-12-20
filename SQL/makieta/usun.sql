@@ -1,0 +1,14 @@
+drop table zamowienie_szczegoly cascade constraints purge;
+drop table zamowienie cascade constraints purge;
+drop table klient cascade constraints purge;
+drop table pracownik_produkcja cascade constraints purge;
+drop table produkcja cascade constraints purge;
+drop table towar_sklad cascade constraints purge;
+drop table towar cascade constraints purge;
+drop table dostawa cascade constraints purge;
+drop table dostawca cascade constraints purge;
+drop table produkt cascade constraints purge;
+drop table przedzial_zarobkow cascade constraints purge;
+drop table pracownik cascade constraints purge;
+drop table pracownik_personalia cascade constraints purge;
+drop table dzial cascade constraints purge;

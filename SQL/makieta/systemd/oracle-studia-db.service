@@ -1,0 +1,13 @@
+[Unit]
+Description=oracle-studia: kontener Oracle na żądanie
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+StateDirectory=oracle-studia
+TimeoutStartSec=300
+ExecStart=/usr/bin/docker start oracle-studia
+ExecStart=%h/projekty/oracle-studia/czekaj.sh
+ExecStartPost=/usr/bin/touch %S/oracle-studia/aktywnosc
+ExecStop=/usr/bin/docker stop -t 60 oracle-studia
+TimeoutStopSec=90

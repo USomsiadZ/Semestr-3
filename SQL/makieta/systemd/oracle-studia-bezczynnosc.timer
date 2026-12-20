@@ -1,0 +1,9 @@
+[Unit]
+Description=oracle-studia: sprawdzanie bezczynności co 5 min
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

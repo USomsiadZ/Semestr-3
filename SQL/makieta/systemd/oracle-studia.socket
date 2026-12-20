@@ -1,0 +1,10 @@
+[Unit]
+Description=oracle-studia: gniazdo 127.0.0.1:1521, połączenie uruchamia bazę
+
+[Socket]
+ListenStream=127.0.0.1:1521
+Accept=no
+Service=oracle-studia-proxy.service
+
+[Install]
+WantedBy=sockets.target
